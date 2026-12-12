@@ -1,0 +1,40 @@
+@startuml
+!pragma layout smetana
+
+|Librarian|
+start
+:Enter member ID;
+
+|System|
+:Verify member record;
+if (Member valid and active? [3a]) then (yes)
+  :Check borrowing rights;
+  if (Borrowing rights valid?) then (yes)
+    repeat
+      |Librarian|
+      :Scan book copy barcode;
+      |System|
+      :Check copy availability;
+      if (Copy available? [5a]) then (yes)
+        :Record loan for copy;
+        :Update copy status to borrowed;
+      else (no)
+        :Display copy unavailable error;
+      endif
+      |Librarian|
+    repeat while (More copies to borrow?) is (yes)
+    -> no;
+    |System|
+    :Generate loan receipt;
+    |Librarian|
+    :Hand receipt and books to member;
+    stop
+  else (no)
+    :Reject loan (borrowing limit/suspension);
+    stop
+  endif
+else (no)
+  :Display invalid member error;
+  stop
+endif
+@enduml

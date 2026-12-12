@@ -1,0 +1,37 @@
+@startuml
+!pragma layout smetana
+left to right direction
+actor User
+actor Member
+actor Librarian
+User <|-- Member
+User <|-- Librarian
+rectangle "Library system" {
+usecase "Search the catalog" as Search
+usecase "Reserve a book" as Reserve
+usecase "Renew a loan" as Renew
+usecase "Register a loan" as Lend
+usecase Return as "Register a return
+extension points
+late return"
+usecase "Manage the catalog" as Manage
+usecase "Check borrowing rights" as Check
+usecase "Suspend the member" as Suspend
+}
+actor "Mail server" as Mail <<actor>>
+User -- Search
+Member -- Reserve
+Member -- Renew
+Librarian -- Lend
+Librarian -- Return
+Librarian -- Manage
+Reserve -right- Mail
+Renew ..> Check : <<include>>
+Lend ..> Check : <<include>>
+Suspend ..> Suspend : <<extend>>
+note bottom of Suspend
+condition: {returned late}
+extension point: late return
+end note
+@enduml
+
